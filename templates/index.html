@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Music Fingerprint | Shazam-like Demo</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='styles.css') }}"
+    />
+  </head>
+  <body>
+    <div class="bg-gradient"></div>
+    <div class="noise-overlay"></div>
+
+    <main class="page">
+      <header class="hero">
+        <div class="logo-row">
+          <div
+            class="logo-icon"
+            style="
+              background: linear-gradient(135deg, #fa2a55 0%, #ff2850 100%);
+              box-shadow: 0 4px 16px rgba(250, 42, 85, 0.18);
+            "
+          >
+            <span
+              class="logo-wave"
+              style="border-color: #fa2a55 #ff2850 transparent transparent"
+            ></span>
+          </div>
+          <span class="logo-text" style="color: #fa2a55; font-weight: 700"
+            >MuseScan
+            <span style="font-size: 1.1em; vertical-align: middle"
+              >&#127911;</span
+            ></span
+          >
+        </div>
+        <h1 style="color: #fa2a55">Tap to identify the music around you</h1>
+        <p style="color: #ff2850">
+          Hold your phone or laptop near the sound. We’ll listen for a few
+          seconds and try to recognize the song using audio fingerprints.
+        </p>
+      </header>
+
+      <section class="card glass">
+        <div class="listening-container">
+          <div class="pulse-ring"></div>
+          <button id="listen-btn" class="listen-button">
+            <div class="listen-inner">
+              <div class="sound-icon">
+                <span class="bar bar-1"></span>
+                <span class="bar bar-2"></span>
+                <span class="bar bar-3"></span>
+              </div>
+              <span class="listen-label" style="color: #fa2a55"
+                >Tap to Listen</span
+              >
+              <span class="listen-status" id="listen-status">Idle</span>
+            </div>
+          </button>
+          <p class="hint">
+            We’ll record a short 7-second sample using your microphone.
+          </p>
+        </div>
+
+        <div class="result-panel">
+          <h2 style="color: #fa2a55">Recognition Result</h2>
+          <div id="result-empty" class="result-empty">
+            <p>
+              No song recognized yet. Tap the button above and play some music
+              near your device.
+            </p>
+          </div>
+
+          <div id="result-card" class="result-card hidden">
+            <div class="track-main">
+              <div class="artwork-placeholder">
+                <div class="disc">
+                  <div class="disc-center"></div>
+                </div>
+              </div>
+              <div class="track-meta">
+                <p class="track-label">Song</p>
+                <p id="track-title" class="track-title">-</p>
+                <p class="track-label">Artist</p>
+                <p id="track-artist" class="track-artist">-</p>
+              </div>
+            </div>
+            <div class="track-extra">
+              <p id="track-album" class="track-album">Album: -</p>
+              <p id="track-release" class="track-release">Released: -</p>
+              <p id="track-timecode" class="track-timecode">
+                Position in track: -
+              </p>
+            </div>
+            <div class="track-actions">
+              <a
+                id="track-link"
+                href="#"
+                target="_blank"
+                class="primary-link hidden"
+                >Open in Music App</a
+              >
+            </div>
+          </div>
+
+          <div id="error-card" class="error-card hidden"></div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>
+          Built with Flask, JavaScript, and an external music recognition API.
+          Perfect as a portfolio demo for audio ML / music tech.
+        </p>
+      </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>

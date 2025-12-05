@@ -1,0 +1,33 @@
+# .gitignore for MuseScan / music-fingerprint-app
+
+# Python
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Environment
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Logs
+*.log
+
+# Node (if any frontend tooling added)
+node_modules/
+
+# Static build output (if any)
+dist/
+build/
+
+# Misc
+*.sqlite3
+*.db
+
