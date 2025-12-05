@@ -2,6 +2,13 @@
 
 Apple Music-inspired full-stack web app for music recognition. Records audio in the browser, sends it to a Flask backend, and uses Audd.io to identify the song. Features a modern, Apple Music-like UI with a big "Tap to Listen" button and animated sound bars.
 
+
+<img width="2940" height="1290" alt="image" src="https://github.com/user-attachments/assets/651ef57b-7bf6-4bbd-9fad-b5043bd7723f" />
+
+<img width="2940" height="1290" alt="image" src="https://github.com/user-attachments/assets/38cd1b08-8592-44ca-8cb5-0709b1803439" />
+
+
+
 ## Features
 
 - 🎧 Tap-to-listen microphone recording from the browser (7-second sample)
